@@ -1,0 +1,37 @@
+----------------NOTES FROM THE PROJECT---------------------
+
+1.To navigate between the pages using javascript we use - window.location.href = "index.html" || some other link.
+
+2.The script written in this type of script tag is generally ignored by the browser-<script src="script.js"> console.log("this line is ignored") </script>
+
+3.It is always better to check we are not referring to null before we access anything to avoid reference errors.
+
+4.The attribute type = "module" is necessary when we import something from the other files into the file that we are actually linking with the html files.(i.e when we are  making use of the ES6 modules).
+
+5.When we use modules it is necessary that we open the html file with live server.
+
+6.Every time we refresh the page we lose the data that we are manually saving in the js files.
+
+7. To avoid the issue discussed in the 6th we should either save the data to the database or make use of the local storage provided by the browser.
+
+8. localStorage.setItem("username" , username);
+If the data is not a string we have to stringify it using JSON.stringify(); before we actually save it.
+
+9.let username = JSON.parse(localStorage.getItem("username")); 
+   //Anything that is returned from the localStorage will be in the form of a string so we need to parse it into it's original form  before we use it.\
+
+10.We actually use ES6 modules for some security reasons and that's why the browsers throw an error when we use ES6 modules in our website and try to open it without a live server. It is possible with the live server because it operates over HTTP requests which makes the browser feel that this is the real website.
+
+11.To make the anchor tag open in another tab we use the attribute target="_blank".
+
+12.To preview the website on various devices : 
+ (i) Open the html file with live server extension and copy this type of link : http://127.0.0.1:5500/MathMagic/dashboard.html
+ (ii) Replace this part 127.0.0.1 in that link with the ipv4 address of the laptop in which the port is running.
+ (iii) To get ipv4 address of the laptop or pc open cmd and type "ipconfig".
+ (iv) Make sure that the devices are connected to the same wifi
+
+ /-------------VS Code shortcuts-----------------
+
+Shift + alt + F - for formatting the Code
+
+--------------------------------------------------------------------------

@@ -1,0 +1,496 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(229, 232, 241);
+}
+
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    /* background-color: rgba(255,0,0,00.3);
+    inset: 0; */
+
+    pointer-events: none;
+}
+
+#fgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 30;
+
+    pointer-events: none;
+}
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+
+    position: relative;
+    z-index: 10;
+}
+
+#login-form {
+    background: rgb(250, 251, 253);
+    width: 500px;
+    height: 550px;
+    border-radius: 5%;
+    text-align: center;
+    padding: 15px;
+}
+
+h1 {
+    margin: 35px;
+    font-size: 40px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(236, 236, 238);
+    height: 10%;
+    font-size: 17px;
+}
+
+span {
+    margin-bottom: 15px;
+    color: red;
+}
+
+button {
+    height: 50px;
+    width: 80%;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    margin: 20px;
+    background-color: rgb(238, 200, 154);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: rgb(200, 158, 107);
+}
+
+a {
+    text-decoration: none;
+}
+
+#signup-form {
+    background: rgb(250, 251, 253);
+    border-radius: 5%;
+    text-align: center;
+    padding: 15px;
+    width: 650px;
+}
+
+#signup-form h1 {
+    margin-bottom: 5px;
+}
+
+#signup-form p {
+    margin-bottom: 20px;
+}
+
+#dashBody {
+    background-color: rgb(254, 250, 224);
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#navBar {
+    background-color: #faedcd;
+    height: 50px;
+    position: relative;
+    z-index: 10;
+}
+
+header {
+    height: 8vh;
+    background-color: #d4a373;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+#welcomeBox {
+    position: relative;
+    width: 60%;
+    height: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    flex-wrap: wrap;
+    z-index: 3;
+}
+
+#iconBox {
+    display: flex;
+    width: 40%;
+    height: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+    font-size: 18px;
+}
+
+#iconBox a {
+    margin-left: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+#iconBox i:hover {
+    border: 1px solid black;
+}
+
+@media(min-width : 768px) {
+    #welcomeBox {
+        animation: welcomeAnimate 4s steps(50) 0.25s 1;
+        font-size: 25px;
+        white-space: nowrap;
+        overflow: hidden;
+        flex-wrap: nowrap;
+    }
+
+    #iconBox {
+        font-size: 30px;
+    }
+
+    #iconBox i {
+        margin-left: 20px;
+    }
+}
+
+@media(min-width : 520px) and (max-width : 768px) {
+    #welcomeBox {
+        font-size: 1.2rem;
+    }
+
+    #iconBox {
+        font-size: 1.6rem;
+    }
+}
+
+
+@keyframes welcomeAnimate {
+    0% {
+        width: 0%;
+    }
+
+    100% {
+        width: 50%;
+    }
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+    width: 100%;
+}
+
+nav div {
+    padding: 1vw;
+    text-align: center;
+    font-size: 18px;
+}
+
+@media(max-width : 500px) {
+    nav div {
+        font-size: 14px;
+        flex-grow: 1;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+.curr {
+    display: flex;
+    background-color: #ccd5ae;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+#popup {
+    padding: 3vh;
+    position: absolute;
+    top: 40vh;
+    height: 16vh;
+    left: 35vw;
+    width: 30vw;
+    background-color: rgb(91, 253, 199);
+    border-radius: 6px;
+    opacity: 1;
+    font-size: 2.5vh;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+
+    z-index: 3;
+}
+
+#popup button {
+    width: 10vw;
+    height: 4vh;
+    padding: 0.5vh;
+}
+
+#cancel {
+    background-color: white;
+    color: black;
+}
+
+@media(max-width : 768px) {
+    #popup {
+        left: 10vw;
+        width: 80vw;
+        height: 16vh;
+        font-size: 2vh;
+    }
+
+    #popup button {
+        width: 20vw;
+        font-size: 2vh;
+    }
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#results {
+    position: relative;
+    background-color: #FEFAE0;
+    z-index: 20;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.15);
+}
+
+#operations {
+    display: flex;
+    border: 2px solid black;
+}
+
+#greetBox {
+    width: 100vw;
+    margin-left: 0.3rem;
+    margin-right: 5%;
+    margin-top: 0.3rem;
+    padding: 3%;
+    font-size: 1.05rem;
+
+    position: relative;
+    z-index: 3;
+}
+
+.opContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: red;
+    margin-top: 3vh;
+    width: 96vw;
+    border-radius: 15px;
+    margin-bottom: 3vh;
+    position: relative;
+    z-index: 20;
+    background-color: #FEFAE0;
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.15);
+}
+
+
+.op {
+    background-color: black;
+    color: black;
+    height: 15vh;
+    margin-bottom: 2vh;
+    width: 84vw;
+    border-radius: 10px;
+    background-color: #dde5c2;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+#question {
+    height: 6vh;
+    width: 80vw;
+    text-align: left;
+    font-weight: bold;
+    font-size: 1.3rem;
+    padding-top: 1.3vh;
+}
+
+
+
+@media(max-width : 400px) {
+    #greetBox h3 {
+        font-size: 1rem;
+    }
+
+    #question {
+        font-size: 1rem;
+    }
+}
+
+@media(min-width : 768px) {
+    #greetBox {
+        margin-top: 10px;
+        padding: 1%;
+        font-size: 1.5rem;
+        width: 77vw;
+    }
+
+    #question {
+        font-size: 1.5rem;
+        width: 80vw;
+        flex: 0 0 80vw;
+        padding: 1vw;
+        margin-bottom: 2vh;
+        margin-top: 1vh;
+        margin-left: 4vw;
+    }
+
+    .opContainer {
+        width: 80vw;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        margin-bottom: 4vh;
+        height: 60vh;
+    }
+
+    .op {
+        width: 30vw;
+        height: 20vh;
+    }
+
+    .op:hover {
+        border: 1px solid #a9b48a;
+        transform: scale(1.05);
+    }
+}
+
+.content {
+    height: 100%;
+    width: 60%;
+    /* border: 2px solid black; */
+    padding: 1%;
+    padding-top: 2.5%;
+}
+
+.image {
+    height: 90%;
+    width: 30%;
+    /* border: 2px solid red; */
+    border-radius: 12px;
+    /* box-shadow: 0 8px 24px rgba(91, 102, 59, 0.15); */
+    /* box-shadow: 6px 6px 16px rgba(91, 102, 59, 0.2), -6px -6px 16px rgba(255, 255, 255, 0.7); */
+    /* box-shadow: 4px 4px 0px #73804d; */
+    /* box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.15); */
+    /* box-shadow: inset 2px 2px 5px rgba(84, 94, 54, 0.25), inset -2px -2px 5px rgba(255, 255, 255, 0.6); */
+    box-shadow: 0 10px 30px rgba(74, 82, 49, 0.1);
+}
+
+.icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.content button {
+    width: 40%;
+    height: 26%;
+    text-align: center;
+    font-size: 0.9rem;
+    margin: 0;
+    padding: 0;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.content p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+@media(min-width : 768px) {
+    .image {
+        width: 36%;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .content p {
+        margin-bottom: 12px;
+    }
+}
+
+@media(max-width : 400px) {
+    .content h2 {
+        font-size: 1.1rem;
+    }
+
+    .content p {
+        font-size: 0.7rem;
+    }
+
+    .content button {
+        font-size: 0.8rem;
+    }
+}
+
+footer {
+    width: 100vw;
+    height: 7vh;
+    background-color: #faedcd;
+    position: relative;
+    z-index: 30;
+    text-align: center;
+    padding: 14px;
+}
+
+@media(min-width : 500px) {
+    footer {
+        font-size: 18px;
+    }
+}

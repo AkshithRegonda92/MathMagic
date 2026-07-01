@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp-MathMagic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="fgCanvas"></canvas>
+    <div class="wrapper">
+        <div id="signup-form">
+            <h1>Welcome to MathMagic!</h1>
+            <p>Dive into the World of Numbers</p>
+
+            <input type="text" id="name" placeholder="Your Name"><br>
+            <span id="ename"></span><br>
+
+            <input type="number" id="standard" min="1" max="10" placeholder="Your Class(1-10)"><br>
+            <span id="eclass"></span><br>
+
+            <input type="number" id="age" placeholder="Your Age"><br>
+            <span id="eage"></span><br>
+
+            <input type="text" id="username" placeholder="Set your Username"><br>
+            <span id="esetusername"></span><br>
+
+            <input type="password" id="password" placeholder="Set Password"><br>
+            <span id="esetpassword"></span><br>
+
+            <input type="password" id="confirm" placeholder="Confirm password"><br>
+            <span id="econfirm"></span><br>
+
+            <button id="signup">SignUp</button>
+            
+            <p>Already have an account?</p>
+            <a href="index.html">SignIn</a>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="animation.js"></script>
+</body>
+</html>
