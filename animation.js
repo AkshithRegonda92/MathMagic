@@ -37,8 +37,6 @@ function initParticles() {
             size: baseSize * 0.5 + Math.random() * baseSize,
             speed: 0.5 + Math.random()
         });
-
-        console.log(particles[i]);
     }
 }
 

@@ -30,6 +30,17 @@ If the data is not a string we have to stringify it using JSON.stringify(); befo
  (iii) To get ipv4 address of the laptop or pc open cmd and type "ipconfig".
  (iv) Make sure that the devices are connected to the same wifi
 
+ 13.To override the hover property for a particular elements(s) we use not() function.
+      .hoverClass:not(.noHoverEffectClass):hover{--code--}.
+
+14.When we use document.getElementsByClassName()-it returns a collection and not an array. So we can not use .forEach for that. In order to use forEach we use another method document.querySelectorAll() which returns an array.
+
+15.To move to a particular part in another page we use window.location.href = "pageLink#elementId";
+
+16.To get the hash of the current location in the page we use window.location.hash;
+
+17.In HTML to add music to the website we can use <audio> tag which has attributes like src,preload,etc;
+
  /-------------VS Code shortcuts-----------------
 
 Shift + alt + F - for formatting the Code

@@ -70,7 +70,7 @@
                     <div class="content">
                         <h2>Addition</h2>
                         <p>Adding numbers is like making friends — every sum brings more fun.</p>
-                        <button>Let's Go</button>
+                        <button id="addBtn" value="1" class="opBtn">Let's Go</button>
                     </div>
                     <div class="image">
                         <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -84,7 +84,7 @@
                         <h2>Subtraction</h2>
                         <p>Subtraction is like sharing toys-when you give some away, you still have fun with what’s
                             left!</p>
-                        <button>Let's Go</button>
+                        <button id="subBtn" value="2" class="opBtn">Let's Go</button>
                     </div>
                     <div class="image">
                         <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -98,7 +98,7 @@
                         <h2>Multiplication</h2>
                         <p>Multiplication is like planting seeds-each one grows into many, making your garden bigger!.
                         </p>
-                        <button>Let's Go</button>
+                        <button id="mulBtn" value="3" class="opBtn">Let's Go</button>
                     </div>
                     <div class="image">
                         <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -113,7 +113,7 @@
                         <h2>Division</h2>
                         <p>Division is like cutting cake — you share it into equal pieces so everyone gets a sweet part!
                         </p>
-                        <button>Let's Go</button>
+                        <button id="divBtn" value="4" class="opBtn">Let's Go</button>
                     </div>
                     <div class="image">
                         <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -275,6 +275,24 @@
         c.font = `${fontSize * 0.6}px Arial`;
         c.fillStyle = "red";
         c.fillText(msg, textX, msgY);
+
+        //script for navigation when clicked on opBtn
+
+        document.querySelectorAll(".opBtn").forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                let btnValue = e.target.value;
+
+                if (btnValue === "1") {
+                    window.location.href = "learn.html#additionLearn";
+                } else if (btnValue === "2") {
+                    window.location.href = "learn.html#subtractionLearn";
+                } else if (btnValue === "3") {
+                    window.location.href = "learn.html#multiplicationLearn";
+                } else {
+                    window.location.href = "learn.html#divisionLearn";
+                }
+            });
+        });
     </script>
 </body>
 
