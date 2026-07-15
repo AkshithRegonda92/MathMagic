@@ -48,7 +48,6 @@ let colorArray = [
     '#CCD5AE',
     '#E9EDC9',
     '#FEFAE0',
-    // '#4411aa',
     '#FAEDCD',
     '#D4A373',
     '#D8AB80',

@@ -41,6 +41,10 @@ If the data is not a string we have to stringify it using JSON.stringify(); befo
 
 17.In HTML to add music to the website we can use <audio> tag which has attributes like src,preload,etc;
 
+18.In html we have audio tag to add music to our website.It has few functions like play(),and some attributes like controls(to add music ui),loop(to repeat the song).
+
+19.When we use script.js or any js file as modules it does not actually expose the functions to the global scope. If you call those functions using onclick or eventlisteners(that are out of scope of the modules in which the functions are defined) it will throw an error. When we use onclick it searches for the function globally(i.e in the winndow object). As they are defined in a seperate module they are not exposed. So in order to use them we have to expose them using window.functionName = functionName;
+
  /-------------VS Code shortcuts-----------------
 
 Shift + alt + F - for formatting the Code

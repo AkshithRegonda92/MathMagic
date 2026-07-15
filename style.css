@@ -574,6 +574,34 @@ footer {
     margin-bottom: 3vh;
 }
 
+.musicContainer{
+    display: flex;
+    justify-content: right;
+    margin-bottom: 4%;
+    display: none;
+}
+
+.musicIcon{
+    border-radius: 50%;
+    border: 2px solid #a9b48a;
+    font-size: 1.25rem;
+    margin-right: 3%;
+    height: 40px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ccd5ae;
+}
+
+span{
+    margin: 0;
+}
+
+.musicIcon:hover{
+    background-color: #d4a373;
+}
+
 @media(min-width:500px){
     #info{
         font-size: 1.1rem;
@@ -625,5 +653,14 @@ footer {
     }
     .emoji{
         font-size: 1.2rem;
+    }
+    .musicContainer{
+        margin-bottom: 3%;
+    }
+    .musicIcon{
+        margin-right: 2%;
+        font-size: 1.6rem;
+        width: 50px;
+        height: 50px;
     }
 }

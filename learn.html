@@ -89,6 +89,14 @@
 
                     </div>
                 </div>
+
+                <div class="musicContainer">
+                    <div class="musicIcon">
+                        <audio src="addition_song.mpeg" id="addSong" loop></audio>
+
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -115,12 +123,17 @@
                         <span style="font-weight: bold; display: block;">8 - 1 = 7</span>
                         <span style="font-weight: bold; display: block;">45 - 21 = 24</span>
                         <span style="font-weight: bold; display: block;">956 - 348 = 608</span>
-
                         <button id="addBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
-
                     </div>
                 </div>
 
+                <div class="musicContainer">
+                    <div class="musicIcon">
+                        <audio src="subtraction_song.mpeg" id="subSong" loop></audio>
+
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -148,8 +161,16 @@
                         <span style="font-weight: bold; display: block;">15 x 3 = 45</span>
                         <span style="font-weight: bold; display: block;">326 x 2 = 652</span>
 
-                        <button id="addBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
+                        <button id="mulBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
 
+                    </div>
+                </div>
+
+                <div class="musicContainer">
+                    <div class="musicIcon">
+                        <audio src="multiplication_song.mpeg" id="mulSong" loop></audio>
+
+                        <i class="fa-solid fa-music"></i>
                     </div>
                 </div>
             </div>
@@ -179,12 +200,26 @@
                         <span style="font-weight: bold; display: block;">54 / 3 = 18</span>
                         <span style="font-weight: bold; display: block;">450 / 10 = 45</span>
 
-                        <button id="addBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
+                        <button id="divBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
 
+                    </div>
+                </div>
+
+                <div class="musicContainer">
+                    <div class="musicIcon">
+                        <audio src="division_song.mpeg" id="divSong" loop></audio>
+
+                        <i class="fa-solid fa-music"></i>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+
+    <div id="popup">
+        <p id="msg">Are you sure you want to logout?</p>
+        <button id="cancel" value="0" onclick="closePopup(this)">Cancel</button>
+        <button id="logout" value="1" onclick="closePopup(this)">Logout</button>
     </div>
 
     <footer>&copy; 2026 MathMagic✨~ Akshith Regonda</footer>
@@ -197,22 +232,49 @@
 
             let boxes = document.querySelectorAll(".box");
             let curr;
+            let musicIcon = document.querySelectorAll(".musicIcon");
+            let musicContainer = document.querySelectorAll(".musicContainer");
+            let music;
+            // let practiceBtn = document.querySelectorAll(".practiceBtn");
 
             if (boxes.length > 0) {
                 if (currentHash === "#additionLearn") {
                     boxes[1].style.border = "2px solid #a9b48a";
                     curr = 1;
+                    music = document.getElementById("addSong");
                 } else if (currentHash === "#subtractionLearn") {
                     boxes[2].style.border = "2px solid #a9b48a";
                     curr = 2;
+                    music = document.getElementById("subSong");
                 } else if (currentHash === "#multiplicationLearn") {
                     boxes[3].style.border = "2px solid #a9b48a";
                     curr = 3;
+                    music = document.getElementById("mulSong");
                 } else if (currentHash === "#divisionLearn") {
                     boxes[4].style.border = "2px solid #a9b48a";
                     curr = 4;
+                    music = document.getElementById("divSong");
                 }
+                musicContainer[curr - 1].style.display = "flex";
 
+                let flag = 0;
+                music.play();
+
+                musicIcon[curr - 1].addEventListener("click", function () {
+                    if (flag) {
+                        musicIcon[curr - 1].innerHTML = `<i class="fa-solid fa-music"></i>`;
+
+                        music.play();
+                        flag = 0;
+                    } else {
+                        musicIcon[curr - 1].innerHTML = `<span class="fa-stack">
+                            <i class="fa-solid fa-music fa-stack-1x" style="color: black;"></i>
+                            <i class="fa-solid fa-slash fa-stack-1x" style="color: black;"></i>
+                        </span>`;
+                        music.pause();
+                        flag = 1;
+                    }
+                });
                 if (window.location.hash !== "") {
                     for (let i = 0; i < boxes.length; i++) {
                         if (i != curr) {
@@ -224,8 +286,9 @@
                 }
             }
         });
-    </script>
 
+
+    </script>
 </body>
 
 </html>
