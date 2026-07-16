@@ -91,9 +91,8 @@
                 </div>
 
                 <div class="musicContainer">
-                    <div class="musicIcon">
+                    <div class="musicIcon iconBox">
                         <audio src="addition_song.mpeg" id="addSong" loop></audio>
-
                         <i class="fa-solid fa-music"></i>
                     </div>
                 </div>
@@ -128,9 +127,8 @@
                 </div>
 
                 <div class="musicContainer">
-                    <div class="musicIcon">
+                    <div class="musicIcon iconBox">
                         <audio src="subtraction_song.mpeg" id="subSong" loop></audio>
-
                         <i class="fa-solid fa-music"></i>
                     </div>
                 </div>
@@ -167,7 +165,7 @@
                 </div>
 
                 <div class="musicContainer">
-                    <div class="musicIcon">
+                    <div class="musicIcon iconBox">
                         <audio src="multiplication_song.mpeg" id="mulSong" loop></audio>
 
                         <i class="fa-solid fa-music"></i>
@@ -206,7 +204,7 @@
                 </div>
 
                 <div class="musicContainer">
-                    <div class="musicIcon">
+                    <div class="musicIcon iconBox">
                         <audio src="division_song.mpeg" id="divSong" loop></audio>
 
                         <i class="fa-solid fa-music"></i>
@@ -214,6 +212,8 @@
                 </div>
             </div>
         </div>
+
+        <footer>&copy; 2026 MathMagic✨~ Akshith Regonda</footer>
     </div>
 
     <div id="popup">
@@ -222,7 +222,20 @@
         <button id="logout" value="1" onclick="closePopup(this)">Logout</button>
     </div>
 
-    <footer>&copy; 2026 MathMagic✨~ Akshith Regonda</footer>
+    <div id="popupContainer">
+        <div id="digitBox">
+            <div id="close">
+                <p>Choose the digit</p>
+                <div class="iconBox" id="closeBtn"><i class="fa-solid fa-x"></i></div>
+            </div>
+
+            <button id="single">Single Digit</button>
+            <button id="double">Double Digit</button>
+            <button id="triple">Triple Digit</button>
+        </div>
+    </div>
+
+
 
     <script type="module" src="script.js"></script>
     <script type="module" src="animation.js"></script>
@@ -235,7 +248,6 @@
             let musicIcon = document.querySelectorAll(".musicIcon");
             let musicContainer = document.querySelectorAll(".musicContainer");
             let music;
-            // let practiceBtn = document.querySelectorAll(".practiceBtn");
 
             if (boxes.length > 0) {
                 if (currentHash === "#additionLearn") {
@@ -255,36 +267,56 @@
                     curr = 4;
                     music = document.getElementById("divSong");
                 }
-                musicContainer[curr - 1].style.display = "flex";
-
-                let flag = 0;
-                music.play();
-
-                musicIcon[curr - 1].addEventListener("click", function () {
-                    if (flag) {
-                        musicIcon[curr - 1].innerHTML = `<i class="fa-solid fa-music"></i>`;
-
-                        music.play();
-                        flag = 0;
-                    } else {
-                        musicIcon[curr - 1].innerHTML = `<span class="fa-stack">
-                            <i class="fa-solid fa-music fa-stack-1x" style="color: black;"></i>
-                            <i class="fa-solid fa-slash fa-stack-1x" style="color: black;"></i>
-                        </span>`;
-                        music.pause();
-                        flag = 1;
-                    }
-                });
                 if (window.location.hash !== "") {
                     for (let i = 0; i < boxes.length; i++) {
                         if (i != curr) {
-                            boxes[i].style.filter = "blur(5px)";
+                            boxes[i].style.filter = "blur(7px)";
                         }
                     }
 
                     document.getElementsByTagName("footer")[0].style.filter = "blur(6px)";
+
+                    musicContainer[curr - 1].style.display = "flex";
+
+                    if(music) music.play();
+
+                    let flag = 0;
+
+                    musicIcon[curr - 1].addEventListener("click", function () {
+                        if (flag) {
+                            musicIcon[curr - 1].innerHTML = `<i class="fa-solid fa-music"></i>`;
+
+                            music.play();
+                            flag = 0;
+                        } else {
+                            musicIcon[curr - 1].innerHTML = `<span class="fa-stack">
+                            <i class="fa-solid fa-music fa-stack-1x" style="color: black;"></i>
+                            <i class="fa-solid fa-slash fa-stack-1x" style="color: black;"></i>
+                        </span>`;
+                            music.pause();
+                            flag = 1;
+                        }
+                    });
                 }
             }
+            let practiceBtn = document.querySelectorAll(".practiceBtn");
+            let popupContainer = document.getElementById("popupContainer");
+            let contentBox = document.getElementById("dashContent");
+            let body = document.getElementById("dashBody");
+            practiceBtn.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    window.location = "#popupContainer";
+                    popupContainer.style.display = "flex";
+                    contentBox.style.filter = "blur(10px)";
+                });
+            });
+
+            let closeBtn = document.getElementById("closeBtn");
+            closeBtn.addEventListener("click", function () {
+                window.location = currentHash;
+                popupContainer.style.display = "none";
+                contentBox.style.filter = "blur(0px)";
+            });
         });
 
 
