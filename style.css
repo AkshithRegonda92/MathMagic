@@ -20,20 +20,16 @@ body {
     width: 100vw;
     height: 100vh;
     z-index: 0;
-    /* background-color: rgba(255,0,0,00.3);
-    inset: 0; */
-
     pointer-events: none;
 }
 
-#fgCanvas{
+#fgCanvas {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
     z-index: 30;
-
     pointer-events: none;
 }
 
@@ -43,7 +39,6 @@ body {
     align-items: center;
     min-height: 100vh;
     padding: 30px;
-
     position: relative;
     z-index: 10;
 }
@@ -287,6 +282,8 @@ nav div {
 }
 
 .container {
+    position: relative;
+    z-index: 20;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -419,7 +416,6 @@ nav div {
 .image {
     height: 90%;
     width: 30%;
-    /* border: 2px solid red; */
     border-radius: 12px;
     /* box-shadow: 0 8px 24px rgba(91, 102, 59, 0.15); */
     /* box-shadow: 6px 6px 16px rgba(91, 102, 59, 0.2), -6px -6px 16px rgba(255, 255, 255, 0.7); */
@@ -495,7 +491,7 @@ footer {
     }
 }
 
-.box{
+.box {
     width: 96vw;
     display: flex;
     flex-direction: column;
@@ -509,14 +505,14 @@ footer {
     z-index: 20;
 }
 
-#heading{
+#heading {
     font-size: 1.3rem;
     font-weight: 520;
     margin-top: 3%;
     margin-left: 4%;
 }
 
-#info{
+#info {
     margin-top: 5%;
     margin-left: 4%;
     margin-bottom: 1.8%;
@@ -525,7 +521,7 @@ footer {
     line-height: 1.4;
 }
 
-.inner{
+.inner {
     width: 100%;
     height: 19vh;
     margin-bottom: 3vh;
@@ -533,7 +529,7 @@ footer {
     align-items: center;
 }
 
-.img{
+.img {
     width: 40%;
     height: 100%;
     margin-left: 3%;
@@ -541,12 +537,13 @@ footer {
     border-radius: 10px;
 }
 
-.img img{
+.img img {
     width: 100%;
     height: 100%;
     border-radius: 10px;
 }
-.examples{
+
+.examples {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -556,7 +553,7 @@ footer {
     /* border: 2px solid black; */
 }
 
-.practiceBtn{
+.practiceBtn {
     height: 28px;
     width: 65%;
     margin-top: 3%;
@@ -566,22 +563,22 @@ footer {
     font-size: 1rem;
 }
 
-.emoji{
+.emoji {
     font-size: 0.8rem;
 }
 
-#divisionLearn{
+#divisionLearn {
     margin-bottom: 3vh;
 }
 
-.musicContainer{
+.musicContainer {
     display: flex;
     justify-content: flex-end;
     margin-bottom: 4%;
     display: none;
 }
 
-.iconBox{
+.iconBox {
     border-radius: 50%;
     border: 2px solid #a9b48a;
     font-size: 1.25rem;
@@ -594,25 +591,26 @@ footer {
     background-color: #ccd5ae;
 }
 
-span{
+span {
     margin: 0;
 }
 
-.iconBox:hover{
+.iconBox:hover {
     background-color: #d4a373;
 }
 
-#popupContainer{
+#popupContainer {
     height: 100vh;
     width: 100vw;
     justify-content: center;
     align-items: center;
     display: none;
-    position: absolute;
+    position: fixed;
     top: 0vh;
+    z-index: 20;
 }
 
-#digitBox{
+#digitBox {
     display: block;
     background-color: white;
     width: 90vw;
@@ -626,14 +624,14 @@ span{
     border-radius: 12px;
 }
 
-#digitBox p{
+#digitBox p {
     font-size: 1.5rem;
     font-weight: bold;
     margin-top: 1.4vh;
     margin-left: 12%;
 }
 
-#close{
+#close {
     display: flex;
     justify-content: space-between;
     align-items: end;
@@ -641,76 +639,290 @@ span{
     width: 100%;
 }
 
-
-
-/* #dashContent{
-    display: none;
-} */
-
-@media(min-width:500px){
-    #info{
+@media(min-width:500px) {
+    #info {
         font-size: 1.1rem;
     }
-    .img{
+
+    .img {
         width: 35%;
     }
-    .practiceBtn{
+
+    .practiceBtn {
         width: 50%;
         font-size: 1.2rem;
         height: 32px;
     }
-    .examples{
+
+    .examples {
         font-size: 1.3rem;
     }
-    .emoji{
+
+    .emoji {
         font-size: 1rem;
     }
 }
 
-@media(min-width:768px){
-    .box{
+@media(min-width:768px) {
+    .box {
         width: 80vw;
     }
-    #heading{
+
+    #heading {
         font-size: 1.8rem;
         /* font-family: Times; */
         font-weight: 550;
         margin-top: 1.5%;
         margin-left: 3%;
     }
-    #info{
+
+    #info {
         margin-left: 3%;
         margin-top: 1.5%;
     }
-    .img{
+
+    .img {
         margin-left: 3%;
         width: 25%;
     }
-    .inner{
+
+    .inner {
         height: 23vh;
     }
-    .examples{
+
+    .examples {
         font-size: 1.5rem;
     }
-    .practiceBtn{
+
+    .practiceBtn {
         width: 35%;
         height: 35px;
     }
-    .emoji{
+
+    .emoji {
         font-size: 1.2rem;
     }
-    .musicContainer{
+
+    .musicContainer {
         margin-bottom: 3%;
     }
-    .iconBox{
+
+    .iconBox {
         margin-right: 2%;
         font-size: 1.6rem;
         width: 50px;
         height: 50px;
     }
-    #digitBox{
+
+    #digitBox {
         width: 36vw;
     }
+}
+
+#practiceView {
+    background-color: #FEFAE0;
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.15);
+    /* margin-top: 10vh; */
+    width: 94vw;
+    border-radius: 10px;
+}
+
+#backButton {
+    width: 94vw;
+}
+
+#backButton button {
+    width: 25vw;
+    margin-left: 0;
+    height: 5vh;
+    font-size: 1.05rem;
+    margin-bottom: 1vh;
+}
+
+#stats-box {
+    display: flex;
+    justify-content: center;
+    margin-top: 1vh;
+}
+
+.stats {
+    width: 30%;
+    height: 12vh;
+    border: 1px solid #a9b48a;
+    margin: 1%;
+    margin-top: 2%;
+    border-radius: 8px;
+    padding: 2%;
+    font-size: 0.8rem;
+    font-weight: 490;
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.15);
+
+}
+
+.number {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#question-box{
+    margin-top: 3vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#question-box input{
+    width: 60%;
+    background-color: #faedcd;
+    border-radius: 0;
+    border-bottom: 1px solid #a9b48a;
+}
+
+#question-box p{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#question-box input:focus{
+    outline: none;
+}
+
+#btn-box{
+    display: flex;
+    justify-content: center;
+}
+
+#btn-box button{
+    width: 20vw;
+    height: 4vh;
+    padding: 1%;
+    font-size: 0.9rem;
+    margin-left: 0;
+}
+
+#skip{
+    background-color: #ebdcb8;
+    color: black;
+}
+
+#skip:hover{
+    background-color: #d3c5a4;
+}
+
+#table-box{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.3vh;
+}
+
+table{
+    width: 96%;
+    background-color: #faedcd;
+    border-collapse: collapse;
+}
+
+tr{
+    height: 4vh;
+    background-color: #cbd4b1;
+}
+
+th,td{
+    border-bottom: 1px solid #b4bc9b;
+    border-right: none;
+    border-top: none;
+    border-left: none;
+    text-align: center;
+}
+
+tbody tr{
+    background-color: #f3fcd6;
+}
+
+#result-box{
+    width: 96vw;
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 20;
+    background-color: #FEFAE0;
+    padding: 3%;
+}
+
+#result-box p{
+    margin-top: 4%;
+}
+
+@media(max-width:500px){
+    th,td{
+        font-size: 0.9rem;
+    }
+}
 
 
+@media(min-width:500px) {
+    #practiceView {
+        width: 88vw;
+    }
+
+    #backButton {
+        width: 88vw;
+    }
+
+    #backButton button {
+        font-size: 1.2rem;
+        width: 18vw;
+    }
+
+    #question-box input{
+        width: 50%;
+    }
+
+    .number{
+        font-size: 1.8rem;
+    }
+}
+
+@media(min-width:768px) {
+    #practiceView {
+        width: 46vw;
+    }
+
+    #backButton {
+        width: 46vw;
+    }
+
+    #backButton button {
+        width: 10vw;
+        font-size: 1.33rem;
+    }
+
+    .stats p {
+        font-weight: 700;
+    }
+
+    .number{
+        font-size: 1.8rem;
+    }
+
+    .stats {
+        border: 2px solid #a9b48a;
+    }
+
+    #question-box input{
+        width: 50%;
+        border-bottom: 2px solid #a9b48a;
+    }
+
+    #btn-box{
+        width: 16vw;
+    }
+
+    #result-box{
+        width: 40vw;
+        font-size: 1.4rem;
+        padding: 2%;
+    }
 }

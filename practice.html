@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice-MathMagic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="dashBody">
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="fgCanvas"></canvas>
+
+    <div id="dashContent">
+        <div class="container">
+            <div id="backButton">
+                <button id="backBtn"><- Back</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div id="practiceView">
+                <div id="stats-box">
+                    <div class="stats">
+                        <p>Questions Attempted</p>
+                        <p class="number" id="attempted">0</p>
+                    </div>
+                    <div class="stats">
+                        <p>Correct</p>
+                        <p class="number" style="color: green;" id="correct">0</p>
+                    </div>
+                    <div class="stats">
+                        <p>Wrong</p>
+                        <p class="number" style="color: red;" id="wrong">0</p>
+                    </div>
+                </div>
+                <div id="question-box">
+                    <p>What is <span id="num1">3</span><span id="operation"> + </span><span id="num2">9</span> ?</p>
+                    <input type="number" placeholder="Cheppu ra chitti" id="userAns" focus>
+                    <span id="msg"></span>
+                    <div id="btn-box">
+                        <button id="skip">Skip</button>
+                        <button id="submitBtn">Submit</button>
+                    </div>
+                </div>
+
+                <div id="table-box">
+                    <table id="question-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">Question</th>
+                                <th>Chosen</th>
+                                <th>Solution</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="popupContainer">
+        <div id="result-box">
+            <p>You have spent a significant amount of time practicing <span id="opSpan"
+                    style="font-weight: bold;">Addition</span> today!</p>
+            <p>You have answered <span id="percent" style="font-weight: bold;">75</span>% of the questions correctly.
+            </p>
+            <p style="font-weight: bold;">Have a nice day😊</p>
+
+            <button id="popBack">Go Back</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="animation.js"></script>
+    <script>
+        let back = document.getElementById("backBtn");
+        back.addEventListener("click", function () {
+            let content = document.getElementById("dashContent");
+            content.style.filter = "blur(8px)";
+
+            let resultBox = document.getElementById("popupContainer");
+            resultBox.style.display = "flex"
+            resultBox.style.justifyContent = "center";
+            resultBox.style.alignItems = "center";
+
+            let popBack = document.getElementById("popBack");
+            popBack.addEventListener("click", function () {
+                let prevHash = localStorage.getItem("currentHash");
+                window.location.href = "learn.html" + prevHash;
+            });
+        });
+
+        let qHistory = [];
+        let currDigit = localStorage.getItem("currDigit");
+        let currOp = localStorage.getItem("currOp");
+        let correct = 0;
+        let wrong = 0;
+        let min;
+        let max;
+        let exp;
+        let attempted = 0;
+        let opsign;
+        let percentage;
+        let crtMsg = [
+            "🎉 Awesome!", "🌟 Great job!", "🎯 Correct!", "😄 Well done!", "⭐ Fantastic!", "🎈 You got it!", "🥳 Brilliant!", "💯 Nice work!", "🚀 Super!", "👏 Excellent!", "🌈 Keep it up!", "🧠 Smart thinking!", "✨ You're doing great!", "🐻 High five!", "🎊 That's right!"
+        ];
+
+        let wrongMsg = [
+            "😊 Nice try! Let's try another one.", "💡 Almost! Give it another shot.", "🤔 Good effort!", "🌟 Keep going—you can do it!", "💪 Don't give up!", "📚 Every mistake helps you learn.", "🎈 You're getting closer!", "🧩 Let's solve the next one together.", "🌼 Practice makes you stronger.", "💖 It's okay to make mistakes.", "🚀 Keep trying—you'll get it!", "🌞 You're improving with every question."
+        ];
+
+        let skipMsg = [
+            "⏭️ That's okay! Let's try another one.", "😊 No worries. Here's a new question.", "🌟 Keep practicing!", "💡 Let's keep going!"
+        ];
+
+        if (currDigit == "single") {
+            min = 0;
+            max = 9;
+        } else if (currDigit == "double") {
+            min = 10;
+            max = 99;
+        } else {
+            min = 100;
+            max = 999;
+        }
+        let input = document.getElementById("userAns");
+        let correctBox = document.getElementById("correct");
+        let attemptedBox = document.getElementById("attempted");
+        let wrongBox = document.getElementById("wrong");
+        let num1, num2;
+
+        function generateQuestion() {
+            num1 = Math.floor(Math.random() * (max - min + 1)) + min;
+            num2 = Math.floor(Math.random() * (max - min + 1)) + min;
+
+            input.value = "";
+            input.focus();
+
+            let msgSpan = document.getElementById("msg");
+            msgSpan.textContent = "";
+            if (currOp == "addition") {
+                exp = num1 + num2;
+                opsign = "+";
+            } else if (currOp == "subtraction") {
+                exp = num1 - num2;
+                opsign = "-";
+            } else if (currOp == "multiplication") {
+                exp = num1 * num2;
+                opsign = "x";
+            } else {
+                exp = Math.floor(num1 / num2);
+                opsign = "/";
+            }
+
+            document.getElementById("num1").textContent = num1;
+            document.getElementById("num2").textContent = num2;
+            document.getElementById("operation").textContent = " " + opsign + " ";
+        }
+
+        let submitBtn = document.getElementById("submitBtn");
+        submitBtn.addEventListener("click", checkAnswer);
+
+        let skip = document.getElementById("skip");
+        skip.addEventListener("click", skipQuestion);
+
+        input.addEventListener("keydown", function (event) {
+            if (event.key == "Enter") checkAnswer();
+        });
+
+        function checkAnswer() {
+            let msgSpan = document.getElementById("msg");
+            msgSpan.style.fontWeight = "bold";
+
+            let curr = {
+                question: `What is ${num1}` + opsign + `${num2} ?`,
+                exp: exp,
+                userAns: parseInt(input.value),
+                status: "correct"
+            };
+
+            if (parseInt(input.value) == exp) {
+                correct++;
+                attempted++;
+                msgSpan.textContent = crtMsg[Math.floor(Math.random() * crtMsg.length)];
+                msgSpan.style.color = "green";
+                setTimeout(generateQuestion, 800);
+                renderStats();
+                qHistory.push(curr);
+                renderTable();
+            } else if (input.value == "") {
+                msgSpan.textContent = "Please Enter your answer";
+                msgSpan.style.color = "black";
+            } else {
+                wrong++;
+                attempted++;
+                msgSpan.textContent = wrongMsg[Math.floor(Math.random() * wrongMsg.length)];
+                msgSpan.style.color = "red";
+                setTimeout(generateQuestion, 800);
+                curr.status = "wrong";
+                qHistory.push(curr);
+                renderStats();
+                renderTable();
+            }
+            percentage = attempted > 0 ? Math.floor((correct / attempted) * 100) : 0;
+
+            document.getElementById("percent").textContent = `${percentage}`;
+        }
+
+        function skipQuestion() {
+            let msgSpan = document.getElementById("msg");
+            msgSpan.textContent = skipMsg[Math.floor(Math.random() * skipMsg.length)];
+            msgSpan.style.color = "black";
+
+            let curr = {
+                question: `What is ${num1}` + opsign + `${num2} ?`,
+                exp: exp,
+                userAns: "N/A",
+                status: "skipped"
+            };
+
+            qHistory.push(curr);
+
+            setTimeout(generateQuestion, 800);
+            renderTable();
+        }
+
+        function renderStats() {
+            correctBox.textContent = correct;
+            attemptedBox.textContent = attempted;
+            wrongBox.textContent = wrong;
+        }
+
+        let color = [
+            "#e7efd0",
+            "#f3fcd6"
+        ];
+
+        function renderTable() {
+            let tbody = document.getElementById("tbody");
+            tbody.innerHTML = "";
+
+            for (let i = 0; i < qHistory.length; i++) {
+                if (qHistory[i].status == "correct") status = "✅";
+                else if (qHistory[i].status == "wrong") status = "❌";
+                else status = "➖";
+                tbody.innerHTML += `<tr style="background-color: ${color[i % 2]};">
+                                        <td>${qHistory[i].question}</td>
+                                        <td>${qHistory[i].exp}</td>
+                                        <td>${qHistory[i].userAns}</td>
+                                        <td>${status}</td>
+                                    </tr>`;
+            }
+        }
+
+        generateQuestion();
+
+        let opSpan = document.getElementById("opSpan");
+        opSpan.textContent = currOp;
+        let percent = document.getElementById("percent");
+        percent.textContent = `${percentage}`;
+        console.log(percent.textContent);
+
+    </script>
+</body>
+
+</html>

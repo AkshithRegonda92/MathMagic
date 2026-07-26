@@ -85,7 +85,7 @@
                         <span style="font-weight: bold; display: block;">11 + 23 = 34</span>
                         <span style="font-weight: bold; display: block;">378 + 236 = 614</span>
 
-                        <button id="addBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
+                        <button id="addBtn" class="practiceBtn" value="addition"><span class="emoji">▶️</span>Practice</button>
 
                     </div>
                 </div>
@@ -122,7 +122,7 @@
                         <span style="font-weight: bold; display: block;">8 - 1 = 7</span>
                         <span style="font-weight: bold; display: block;">45 - 21 = 24</span>
                         <span style="font-weight: bold; display: block;">956 - 348 = 608</span>
-                        <button id="addBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
+                        <button id="subBtn" class="practiceBtn" value="subtraction"><span class="emoji">▶️</span>Practice</button>
                     </div>
                 </div>
 
@@ -159,7 +159,7 @@
                         <span style="font-weight: bold; display: block;">15 x 3 = 45</span>
                         <span style="font-weight: bold; display: block;">326 x 2 = 652</span>
 
-                        <button id="mulBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
+                        <button id="mulBtn" class="practiceBtn" value="multiplication"><span class="emoji">▶️</span>Practice</button>
 
                     </div>
                 </div>
@@ -198,7 +198,7 @@
                         <span style="font-weight: bold; display: block;">54 / 3 = 18</span>
                         <span style="font-weight: bold; display: block;">450 / 10 = 45</span>
 
-                        <button id="divBtn" class="practiceBtn"><span class="emoji">▶️</span>Practice</button>
+                        <button id="divBtn" class="practiceBtn" value="division"><span class="emoji">▶️</span>Practice</button>
 
                     </div>
                 </div>
@@ -229,9 +229,9 @@
                 <div class="iconBox" id="closeBtn"><i class="fa-solid fa-x"></i></div>
             </div>
 
-            <button id="single">Single Digit</button>
-            <button id="double">Double Digit</button>
-            <button id="triple">Triple Digit</button>
+            <button id="single" class="digitBtn" value="single">Single Digit</button>
+            <button id="double" class="digitBtn" value="double">Double Digit</button>
+            <button id="triple" class="digitBtn" value="triple">Triple Digit</button>
         </div>
     </div>
 
@@ -242,6 +242,7 @@
     <script>
         window.addEventListener('DOMContentLoaded', () => {
             let currentHash = window.location.hash;
+            localStorage.setItem("currentHash",currentHash);
 
             let boxes = document.querySelectorAll(".box");
             let curr;
@@ -305,6 +306,8 @@
             let body = document.getElementById("dashBody");
             practiceBtn.forEach(btn => {
                 btn.addEventListener("click", function () {
+                    let currOp = btn.value;
+                    localStorage.setItem("currOp" , currOp);
                     window.location = "#popupContainer";
                     popupContainer.style.display = "flex";
                     contentBox.style.filter = "blur(10px)";
@@ -316,6 +319,16 @@
                 window.location = currentHash;
                 popupContainer.style.display = "none";
                 contentBox.style.filter = "blur(0px)";
+            });
+        });
+
+        let digitBtn = document.querySelectorAll(".digitBtn");
+
+        digitBtn.forEach(btn => {
+            btn.addEventListener("click",function(){
+                let currDigit = btn.value;
+                localStorage.setItem("currDigit",currDigit);
+                window.location.href = "practice.html";
             });
         });
 

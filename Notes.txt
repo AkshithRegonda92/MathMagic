@@ -45,6 +45,11 @@ If the data is not a string we have to stringify it using JSON.stringify(); befo
 
 19.When we use script.js or any js file as modules it does not actually expose the functions to the global scope. If you call those functions using onclick or eventlisteners(that are out of scope of the modules in which the functions are defined) it will throw an error. When we use onclick it searches for the function globally(i.e in the winndow object). As they are defined in a seperate module they are not exposed. So in order to use them we have to expose them using window.functionName = functionName;
 
+20.To remove default border when clicked on the input box we use input:focus{outline:none}.
+
+21.To focus the input usingjava script we use input.focus() function.
+
+22.In JS we have a keydown event to perform an action when a particular key is pressed. To know which key is pressed we use event.key;
  /-------------VS Code shortcuts-----------------
 
 Shift + alt + F - for formatting the Code
